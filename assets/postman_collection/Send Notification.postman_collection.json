@@ -1,0 +1,211 @@
+{
+	"info": {
+		"_postman_id": "5879fa2a-e64e-4a1e-8657-8f9cd2113aeb",
+		"name": "Send Notification",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "21391579",
+		"_collection_link": "https://blue-escape-42452.postman.co/workspace/My-Workspace~7488c381-a360-450f-853c-c34ccaa0328e/collection/21391579-5879fa2a-e64e-4a1e-8657-8f9cd2113aeb?action=share&source=collection_link&creator=21391579"
+	},
+	"item": [
+		{
+			"name": "sendNotification iOS",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var template = `",
+							"<style type=\"text/css\">",
+							"    .tftable {font-size:14px;color:#333333;width:100%;border-width: 1px;border-color: #87ceeb;border-collapse: collapse;}",
+							"    .tftable th {font-size:18px;background-color:#87ceeb;border-width: 1px;padding: 8px;border-style: solid;border-color: #87ceeb;text-align:left;}",
+							"    .tftable tr {background-color:#ffffff;}",
+							"    .tftable td {font-size:14px;border-width: 1px;padding: 8px;border-style: solid;border-color: #87ceeb;}",
+							"    .tftable tr:hover {background-color:#e0ffff;}",
+							"</style>",
+							"",
+							"<table class=\"tftable\" border=\"1\">",
+							"    <tr>",
+							"        <th>Name</th>",
+							"    </tr>",
+							"    <tr>",
+							"        <td>{{response.name}}</td>",
+							"    </tr>",
+							"</table>",
+							"`;",
+							"",
+							"function constructVisualizerPayload() {",
+							"    return {response: pm.response.json()}",
+							"}",
+							"",
+							"pm.visualizer.set(template, constructVisualizerPayload());",
+							"",
+							"",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"message\": {\n        \"token\": \"fPJX5_joJUImhXtmr-0JWF:APA91bFc0pq1X6DWgX00FTLZ8mGw7vqppI8fT4bI8EhMKlbHHpDs4i5A-Bau-l7ZHfj1-szEAIMolb1ZczavXmhUbodNgwmreEn5qpXrMxY7eCWoxgzscug\",\n        \"notification\": {\n            \"title\": \"New message\",\n            \"body\": \"New message\"\n        },\n        \"data\": {}\n    }\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://fcm.googleapis.com/v1/projects/notification-sample-app-c24e2/messages:send",
+					"protocol": "https",
+					"host": [
+						"fcm",
+						"googleapis",
+						"com"
+					],
+					"path": [
+						"v1",
+						"projects",
+						"notification-sample-app-c24e2",
+						"messages:send"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "sendNotification Android",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var template = `",
+							"<style type=\"text/css\">",
+							"    .tftable {font-size:14px;color:#333333;width:100%;border-width: 1px;border-color: #87ceeb;border-collapse: collapse;}",
+							"    .tftable th {font-size:18px;background-color:#87ceeb;border-width: 1px;padding: 8px;border-style: solid;border-color: #87ceeb;text-align:left;}",
+							"    .tftable tr {background-color:#ffffff;}",
+							"    .tftable td {font-size:14px;border-width: 1px;padding: 8px;border-style: solid;border-color: #87ceeb;}",
+							"    .tftable tr:hover {background-color:#e0ffff;}",
+							"</style>",
+							"",
+							"<table class=\"tftable\" border=\"1\">",
+							"    <tr>",
+							"        <th>Name</th>",
+							"    </tr>",
+							"    <tr>",
+							"        <td>{{response.name}}</td>",
+							"    </tr>",
+							"</table>",
+							"`;",
+							"",
+							"function constructVisualizerPayload() {",
+							"    return {response: pm.response.json()}",
+							"}",
+							"",
+							"pm.visualizer.set(template, constructVisualizerPayload());",
+							"",
+							"",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"message\": {\n        \"token\": \"fRYSGNwhSqGpBjZ2k1rThz:APA91bH0a_dNEnNNgI2urtfT1q5U2cF36qoPf59IQ009anum__aHunTXPjeu8oGlTsTr9nTjjWammwkxZM1yNMVTRmnOwo2WUrkr7z0LpU_oipL-4UXJvRE\",\n        \"data\": {},\n        \"android\": {\n            \"notification\": {\n                \"title\": \"android.notification\",\n                \"body\": \"New message\"\n            }\n        }\n    }\n}\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://fcm.googleapis.com/v1/projects/notification-sample-app-c24e2/messages:send",
+					"protocol": "https",
+					"host": [
+						"fcm",
+						"googleapis",
+						"com"
+					],
+					"path": [
+						"v1",
+						"projects",
+						"notification-sample-app-c24e2",
+						"messages:send"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "ya29.c.c0ASRK0Ga_94DLXPdhKJjuLJ2JAQjut6mGgww8M-ZmlsYhDJ03BZZGI1x0_2asjz-L8F2cm814TgDg9Zn5Rb5FmT1E1XukmLz-PpeP99nnE-BNDQ1W0m1JLvfa0dt_KQkGd5I-YecrkFChYDQgQd-V3-QgUXKnEgwDDvIn5oDtkBTNDdF4DjDauSlCgS2RhqR4HtFfwO0vp8-DGOWNrXrgo1ZvVRKavrgoLHHGm7A3UC5sId6qFu3ofGuA6NTWTtJwmJPgOPXmk0u09rwHyLa_Iv17MpSCrx-zDw3dcU1MZx7rv9se3afQET9uJDZgFQIUg9bE3EOm2Jlj3ZjIco3YyUV7E29ENSDMA_u3S-7Sz56YIaUIYom4JviH1gXuG389KOkUoyrlbjfljlZUckQznogkulcbYnpooccVRV4y7m01B812V33ri4tfjw11uYqVuZqZ2v6qrIFwxFbh4kBe-l9yhjozRFukXVOv7WYM3WYMqSrpfaB9V167g6cct6Ffg4if45yzv_iS9utmp19quwl6_5aQ01rfY-tOJW2WfW9f__vUiiyIzYnpy3a78Z4-klsQy7c8Vdh2y6z3Idm-qiXvWzzbgV7_73WtMJV4eQ_elhkin8rVi1l8b3nvUvQBFBF7V2oXcu5xSvWuOBpn-liY2Jz9-4UX1UvyMcIc4ldvlfouOXIxynS9OwFQv5ts5-1MWhchYMjVhoZYv2XquylirQW_Z7UWVul5-w71aFtFvhy7n4zt0hhjFxwFBhawzBdasej9_J2wQOF1lSIiqe-t7557dfj22akad7jag7JInwrpfIY--Bwxpyic45Re1aqib8_xeJmaqVcmntvwbV36hhSSs5WwXQ_g6l7V135q1zrY3vlfwRjh4fZScqOhFRS8X3_elnSlQh4wwgIY0zbWwFcuXjFn2tdmuirrRyQoizFZUwIg_OXUZi7p9or1klibIa1UOr9VBuMBv7_O-6eI0R1WXh96wsF3jfdZFrUyXfjB6OcoIi7",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					"/*",
+					"",
+					"*/"
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	]
+}
